@@ -846,7 +846,7 @@ document.querySelectorAll(".filters button").forEach(btn=>btn.addEventListener("
  }}
 
 /* 첫 화면 계기판: 회전계가 한 번 돌고 나면 링이 오른쪽으로 밀리며 왼쪽에서 목차 메뉴가 나온다 */
-const LFA=(()=>{const NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id),CX=480,CY=270,SL=150;
+const LFA=(()=>{const NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id),CX=480,CY=270,SL=180;
  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
  /* 0은 6시, 6은 12시, 9는 3시, 10은 4시 방향 */
  const ang=v=>(180+v*30)*Math.PI/180,P=(v,r)=>[CX+r*Math.sin(ang(v)),CY-r*Math.cos(ang(v))];
@@ -862,7 +862,7 @@ const LFA=(()=>{const NS="http://www.w3.org/2000/svg",$=id=>document.getElementB
   {href:"#contact",t:"연락",val:"@",unit:"r@nssi.me",sub:"연락"}];
  const MOB=matchMedia("(max-width:760px)").matches;
  if(MOB){$("lfaHead").setAttribute("transform","translate(0 -16)");$("lfaClock").setAttribute("y","466")}
- const box=$("lfaItems"),RC=CX+SL,RR=272,W=MOB?310:300,H=MOB?62:52,GAP=MOB?72:64,Y0=MOB?162:172,xr=y=>RC-Math.sqrt(RR*RR-(y-CY)*(y-CY));
+ const box=$("lfaItems"),RC=CX+SL,RR=302,W=MOB?310:300,H=MOB?62:52,GAP=MOB?72:64,Y0=MOB?162:172,xr=y=>RC-Math.sqrt(RR*RR-(y-CY)*(y-CY));
  const rows=ITEMS.map((it,i)=>{const yc=Y0+i*GAP,y0=yc-H/2,y1=yc+H/2,a=xr(y0),b=xr(y1),L=Math.min(a,b)-W;
   const g=el("a",{href:it.href,class:"lfa-item","data-i":i},box);
   el("path",{d:`M${L} ${y0} H${a} A${RR} ${RR} 0 0 0 ${b} ${y1} H${L} Z`,class:"lfa-bar"},g);
@@ -892,7 +892,7 @@ const LFA=(()=>{const NS="http://www.w3.org/2000/svg",$=id=>document.getElementB
  ring.addEventListener("click",()=>toggle());
  ring.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
  gsap.set(menu,{x:260,opacity:0});
- {const svg=$("lfa"),mq=matchMedia("(max-width:760px)"),fit=()=>svg.setAttribute("viewBox",mq.matches?"28 30 902 486":"0 0 960 540");fit();mq.addEventListener("change",fit)}
+ {const svg=$("lfa"),mq=matchMedia("(max-width:760px)"),fit=()=>svg.setAttribute("viewBox",mq.matches?"28 30 932 502":"0 0 960 540");fit();mq.addEventListener("change",fit)}
  /* 시동 (LFA 영상 순서): 링이 은은하게 켜지고 → 가운데 표시(N)가 나오고 → 숫자와 눈금이 0부터 10까지 차례로 켜지며 → 바늘이 공회전 회전수로 올라선다 → 그다음 메뉴 */
  function intro(){
   if(manual){gsap.set(needle,{rotation:rot(IDLE)});toggle(true);return gsap.timeline()}
